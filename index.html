@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Tech - Catálogo Oficial</title>
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #131a2d;
+      --bg-input: #080b13;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: #fff;
+      margin: 0 auto 10px auto;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    header h1 span {
+      color: var(--primary);
+    }
+
+    header p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .admin-trigger {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: var(--border);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px auto;
+      max-width: 400px;
+      padding: 0 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .catalog-tab {
+      display: none;
+    }
+
+    .catalog-tab.active {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-cols: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .card-img-container {
+      width: 100%;
+      height: 200px;
+      background-color: var(--bg-input);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-no-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .card-details {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .btn-wpp {
+      background-color: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-wpp:hover {
+      background-color: #20ba5a;
+    }
+
+    .admin-badge {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: var(--danger);
+      color: white;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* PAINEL ADMIN ADICIONAR */
+    #admin-panel {
+      display: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      color: white;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .row { display: flex; gap: 10px; }
+    .col { flex: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="admin-trigger" onclick="accessAdmin()">⚙️</button>
+    <div class="logo-icon">G</div>
+    <h1>Gabriel <span>Tech</span></h1>
+    <p>Assistência Técnica & Aparelhos Seminovos</p>
+  </header>
+
+  <div class="tabs-nav">
+    <button onclick="switchTab('servicos')" id="btn-servicos" class="tab-btn active">🛠️ Serviços Técnicos</button>
+    <button onclick="switchTab('vitrine')" id="btn-vitrine" class="tab-btn">📱 Celulares / Games</button>
+  </div>
+
+  <div class="container">
+    
+    <!-- PAINEL ADMINISTRADOR (ESCONDIDO) -->
+    <div id="admin-panel">
+      <h3 style="font-size: 15px; margin-bottom: 15px; color: var(--primary);">⚙️ Painel de Gerenciamento do Catálogo</h3>
+      <form id="catalog-form" onsubmit="saveItem(event)">
+        <div class="row">
+          <div class="col form-group">
+            <label>Nome do Item / Serviço</label>
+            <input type="text" id="item-nome" required class="form-control" placeholder="Ex: iPhone 11 128GB">
+          </div>
+          <div class="col form-group">
+            <label>Tipo de Item</label>
+            <select id="item-tipo" class="form-control">
+              <option value="servicos">Serviços Técnicos</option>
+              <option value="vitrine">Celulares / Games (Vitrine)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição / Detalhes do Produto ou Serviço</label>
+          <textarea id="item-detalhes" required class="form-control" style="height: 60px; resize: none;" placeholder="Bateria em 85%, acompanha carregador e capinha..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Link Direto da Imagem / Foto do Aparelho (ImgBB, Postimages, etc.)</label>
+          <input type="text" id="item-foto" class="form-control" placeholder="https://i.ibb.co/link-da-sua-foto.jpg">
+        </div>
+        <div class="row">
+          <div class="col form-group">
+            <label>Preço de Venda (R$)</label>
+            <input type="number" step="0.01" id="item-preco" required class="form-control" placeholder="0.00">
+          </div>
+          <div class="col form-group" style="display: flex; align-items: flex-end;">
+            <button type="submit" class="btn" style="width: 100%;">⚡ Adicionar no Catálogo</button>
+          </div>
+        </div>
+      </form>
+      <button onclick="exitAdmin()" style="background: none; border: none; color: var(--text-muted); font-size: 11px; margin-top: 5px; cursor: pointer;">Sair do Modo Admin</button>
+    </div>
+
+    <!-- ABA: SERVIÇOS -->
+    <section id="tab-servicos" class="catalog-tab active">
+      <div id="list-servicos" class="grid"></div>
+    </section>
+
+    <!-- ABA: VITRINE -->
+    <section id="tab-vitrine" class="catalog-tab">
+      <div id="list-vitrine" class="grid"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // DEFINA SEU NÚMERO DE WHATSAPP AQUI (Com DDD e sem traços)
+    const SEU_WHATSAPP = "5519999999999"; 
+    
+    let catalogItems = [];
+    let isAdmin = false;
+
+    function initCatalog() {
+      const saved = localStorage.getItem('gt_public_catalog');
+      if (saved) {
+        catalogItems = JSON.parse(saved);
+      } else {
+        // Itens de demonstração iniciais com fotos fictícias ilustrativas
+        catalogItems = [
+          { id: '1', nome: 'Troca de Tela (Linha Premium)', tipo: 'servicos', detalhes: 'Telas de alta qualidade com garantia de 90 dias contra defeito de fabricação.', foto: 'https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?w=500', preco: 150.00 },
+          { id: '2', nome: 'Montagem e Limpeza de PC Gamer', tipo: 'servicos', detalhes: 'Montagem limpa e profissional do zero, gerenciamento completo de cabos.', foto: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500', preco: 120.00 },
+          { id: '3', nome: 'iPhone XR 64GB - Preto', tipo: 'vitrine', detalhes: 'Bateria em 86%, FaceID funcionando perfeitamente, excelente estado de conservação.', foto: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500', preco: 1400.00 }
+        ];
+        localStorage.setItem('gt_public_catalog', JSON.stringify(catalogItems));
+      }
+      renderCatalog();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.catalog-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.getElementById('btn-' + tabId).classList.add('active');
+    }
+
+    function renderCatalog() {
+      const listServicos = document.getElementById('list-servicos');
+      const listVitrine = document.getElementById('list-vitrine');
+
+      const servicosItems = catalogItems.filter(i => i.tipo === 'servicos');
+      const vitrineItems = catalogItems.filter(i => i.tipo === 'vitrine');
+
+      // Renderiza Serviços
+      if(servicosItems.length === 0) {
+        listServicos.innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1; padding: 20px;">Nenhum serviço anunciado no momento.</p>`;
+      } else {
+        listServicos.innerHTML = servicosItems.map(item => createCardHTML(item)).join('');
+      }
+
+      // Renderiza Vitrine
+      if(vitrineItems.length === 0) {
+        listVitrine.innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1; padding: 20px;">Nenhum aparelho disponível em estoque hoje.</p>`;
+      } else {
+        listVitrine.innerHTML = vitrineItems.map(item => createCardHTML(item)).join('');
+      }
+    }
+
+    function createCardHTML(item) {
+      const mensagemWpp = encodeURIComponent(`Olá Gabriel! Vi no catálogo o item "${item.nome}" por R$ ${item.preco.toFixed(2)} e gostaria de tirar algumas dúvidas.`);
+      const linkWpp = `https://api.whatsapp.com/send?phone=${SEU_WHATSAPP}&text=${mensagemWpp}`;
+      
+      const fotoHTML = item.foto && item.foto.trim() !== '' 
+        ? `<div class="card-img-container"><img src="${item.foto}" class="card-img" alt="${item.nome}"></div>`
+        : `<div class="card-img-container"><div class="card-no-img">Gabriel Tech (Sem Foto)</div></div>`;
+
+      return `
+        <div class="card">
+          <span class="admin-badge" style="display: ${isAdmin ? 'block' : 'none'};" onclick="deleteItem('${item.id}')">Excluir 🗑️</span>
+          ${fotoHTML}
+          <div class="card-body">
+            <div>
+              <div class="card-title">${item.nome}</div>
+              <div class="card-details">${item.detalhes}</div>
+            </div>
+            <div class="card-footer">
+              <div class="card-price">R$ ${item.preco.toFixed(2)}</div>
+              <a href="${linkWpp}" target="_blank" class="btn-wpp">
+                <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.4.01 12.008.01c3.202.001 6.212 1.244 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.451 5.407 1.453 5.457 0 9.895-4.442 9.898-9.9.002-2.646-1.012-5.133-2.859-6.982C17.147 1.875 14.653  schedule.86 12.011 schedule.86c-5.462 0-9.902 4.444-9.905 9.902-.001 1.84.482 3.633 1.398 5.22l-.995 3.634 3.73-.977zm11.367-5.454c-.333-.167-1.972-.974-2.277-1.085-.306-.113-.528-.167-.75.167-.222.334-.861 1.085-1.055 1.306-.195.222-.39.249-.723.083-.333-.167-1.408-.52-2.681-1.657-.992-.885-1.661-1.98-1.856-2.313-.195-.333-.021-.513.145-.679.15-.149.333-.39.5-.584.166-.195.222-.334.333-.556.11-.222.056-.417-.028-.584-.084-.167-.75-1.811-1.028-2.478-.27-.652-.543-.563-.75-.574l-.638-.01c-.222 0-.584.083-.89.417-.306.333-1.166 1.14-1.166 2.779 0 1.638 1.193 3.224 1.36 3.447.166.222 2.352 3.591 5.699 5.031.796.343 1.417.548 1.901.702.8.255 1.529.219 2.105.132.64-.097 1.972-.806 2.25-1.584.278-.778.278-1.445.194-1.584-.084-.14-.306-.222-.64-.389z"/></svg>
+                Tenho Interesse
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // CONTROLE DE ACESSO DO MODO ADMIN (Senha personalizada)
+    function accessAdmin() {
+      const senha = prompt("Digite a senha do painel para alterar o catálogo:");
+      if (senha === "Ggmn200824") {
+        isAdmin = true;
+        document.getElementById('admin-panel').style.display = 'block';
+        document.querySelectorAll('.admin-badge').forEach(b => b.style.display = 'block');
+        alert("Modo Administrador ativado! Agora você pode gerenciar os itens.");
+      } else if (senha !== null) {
+        alert("Senha incorreta!");
+      }
+    }
+
+    function exitAdmin() {
+      isAdmin = false;
+      document.getElementById('admin-panel').style.display = 'none';
+      document.querySelectorAll('.admin-badge').forEach(b => b.style.display = 'none');
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      
+      const newItem = {
+        id: 'item-' + Date.now(),
+        nome: document.getElementById('item-nome').value,
+        tipo: document.getElementById('item-tipo').value,
+        detalhes: document.getElementById('item-detalhes').value,
+        foto: document.getElementById('item-foto').value,
+        preco: parseFloat(document.getElementById('item-preco').value) || 0
+      };
+
+      catalogItems.push(newItem);
+      localStorage.setItem('gt_public_catalog', JSON.stringify(catalogItems));
+      
+      document.getElementById('catalog-form').reset();
+      renderCatalog();
+      alert("Item adicionado com sucesso!");
+    }
+
+    // DELETAR ITEM DO CATALOGO
+    function deleteItem(id) {
+      if(confirm("Deseja mesmo remover esse item do catálogo?")) {
+        catalogItems = catalogItems.filter(i => i.id !== id);
+        localStorage.setItem('gt_public_catalog', JSON.stringify(catalogItems));
+        renderCatalog();
+      }
+    }
+
+    window.onload = initCatalog;
+  </script>
+</body>
+</html>
